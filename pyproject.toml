@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools==84.2.1", "setuptools-scm==10.3.4"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tnsr-org-cli"
+description = "Import an organization hierarchy and look up office employees"
+authors = [{ name = "dsivolapov" }]
+requires-python = "==3.12.*"
+dynamic = ["version"]
+dependencies = [
+    "psycopg[binary]==3.3.9",
+    "typer==0.29.3",
+]
+
+[project.scripts]
+tnsr-org = "tnsr_org.presentation.cli:app"
+
+[dependency-groups]
+dev = [
+    "mypy==2.4.1",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"tnsr_org.infrastructure" = ["sql/01-tnsr.sql"]
+
+[tool.setuptools_scm]
+fallback_version = "0.1.0"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 79
+
+[tool.ruff.lint]
+select = [
+    "ANN", "D101", "D102", "D103", "D105", "D106", "D107",
+    "E4", "E501", "E7", "E9", "F", "I", "N", "PT", "RET", "UP",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

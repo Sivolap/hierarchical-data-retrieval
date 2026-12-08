@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:10.23-bullseye
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-org}
+      POSTGRES_USER: ${POSTGRES_USER:-org}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/tnsr_org/infrastructure/sql/01-tnsr.sql:/docker-entrypoint-initdb.d/01-tnsr.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres_data:
